@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paid Parking Payment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 id="slotName"></h1>
+    <img src="https://via.placeholder.com/400x200?text=Paid+Parking+Area" alt="Parking Image">
+    
+    <h2>Payment</h2>
+    <button id="payBtn">Pay Now</button>
+
+    <div id="ticket" style="display:none; margin-top:20px; background:#e0f7fa; padding:10px; border-radius:5px;">
+      <h3>Parking Ticket</h3>
+      <p id="ticketInfo"></p>
+    </div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const slot = urlParams.get('slot') || "Paid Parking Slot";
+    document.getElementById("slotName").innerText = slot;
+
+    document.getElementById("payBtn").addEventListener("click", () => {
+      // Simulate payment success
+      document.getElementById("ticketInfo").innerText = Ticket confirmed for ${slot}. Thank you for your payment!;
+      document.getElementById("ticket").style.display = "block";
+    });
+  </script>
+</body>
+</html>

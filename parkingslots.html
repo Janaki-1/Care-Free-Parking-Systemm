@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Available Parking Slots</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Available Parking Slots</h1>
+    <div id="slotsContainer"></div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const location = urlParams.get('location') || "Unknown Location";
+
+    const slotsContainer = document.getElementById("slotsContainer");
+
+    const slots = [
+      {name: "MG Road Paid Parking", type: "paid"},
+      {name: "Fort Kochi Paid Parking", type: "paid"},
+      {name: "Beach Free Parking", type: "free"},
+      {name: "Station Free Parking", type: "free"},
+      {name: "City Center Paid Parking", type: "paid"}
+    ];
+
+    slots.forEach(slot => {
+      const div = document.createElement("div");
+      div.className = "slot";
+      div.innerHTML = <strong>${slot.name}</strong> - ${slot.type.toUpperCase()};
+      div.addEventListener("click", () => {
+        if (slot.type === "paid") {
+          window.location.href = paidparking.html?slot=${encodeURIComponent(slot.name)};
+        } else {
+          window.location.href = freeparking.html?slot=${encodeURIComponent(slot.name)};
+        }
+      });
+      slotsContainer.appendChild(div);
+    });
+  </script>
+</body>
+</html>
